@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jarvis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1 class="brand"><span class="brand-mark">●</span> Jarvis</h1>
+        <div class="status" id="statusText">Ready</div>
+      </header>
+
+      <main class="stage">
+        <div class="orb-wrapper">
+          <div id="orb" class="orb" aria-label="Jarvis orb" role="img"></div>
+        </div>
+
+        <section class="panels">
+          <div class="panel">
+            <h2>Transcript</h2>
+            <div id="transcript" class="scroll"></div>
+          </div>
+          <div class="panel">
+            <h2>Response</h2>
+            <div id="response" class="scroll"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="controls">
+        <div class="left">
+          <button id="listenBtn" class="primary" aria-pressed="false">
+            🎙️ Start Listening
+          </button>
+          <button id="muteVizBtn" class="ghost" aria-pressed="false" title="Toggle microphone visualization">
+            🔊 Enable Orb Viz
+          </button>
+        </div>
+        <div class="center">
+          <input id="textInput" type="text" placeholder="Type to talk to Jarvis…" />
+          <button id="sendBtn" class="secondary">Send</button>
+        </div>
+        <div class="right">
+          <label class="select">
+            <span>Voice</span>
+            <select id="voiceSelect"></select>
+          </label>
+          <label class="range">
+            <span>Rate</span>
+            <input id="rateRange" type="range" min="0.5" max="1.8" step="0.1" value="1" />
+          </label>
+          <label class="range">
+            <span>Pitch</span>
+            <input id="pitchRange" type="range" min="0.5" max="2" step="0.1" value="1" />
+          </label>
+        </div>
+      </footer>
+
+      <section class="help">
+        <details>
+          <summary>How to use</summary>
+          <ul>
+            <li><strong>Start Listening</strong>: grant mic permission; say "search for cats", "what time is it", "open youtube".</li>
+            <li><strong>Enable Orb Viz</strong>: turns on audio-reactive glow from the mic.</li>
+            <li><strong>Type</strong>: use the input if voice is unavailable.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
